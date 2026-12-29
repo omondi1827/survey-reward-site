@@ -121,19 +121,20 @@ const QUESTIONS = [
   { label: "7. How easy is it to top up your mobile credit?", options: ["Very Easy", "Easy", "Difficult"] }
 ];
 
+// Rewards range from $11 to $25 USD
 const SURVEYS = [
-  { id: 1, title: "Mobile Data Usage Survey", desc: "Tell us how you use mobile data daily.", reward: 31 },
-  { id: 2, title: "Network Provider Experience", desc: "Share your experience with your current network.", reward: 33 },
-  { id: 3, title: "Mobile Money Usage", desc: "How often do you send or receive mobile money?", reward: 35 },
-  { id: 4, title: "Daily App Usage", desc: "Which apps do you use most on your phone?", reward: 36 },
-  { id: 5, title: "Customer Service Feedback", desc: "Rate customer support you recently received.", reward: 38 },
-  { id: 6, title: "Internet Speed & Reliability", desc: "How reliable is your internet connection?", reward: 39 },
-  { id: 7, title: "Rewards & Promotions Survey", desc: "What type of rewards do you prefer?", reward: 40 },
-  { id: 8, title: "Mobile Banking Survey", desc: "How do you use mobile banking services?", reward: 41 },
-  { id: 9, title: "Social Media Habits", desc: "How much time do you spend on social media?", reward: 42 },
-  { id: 10, title: "Online Shopping Experience", desc: "Tell us about your online shopping habits.", reward: 43 },
-  { id: 11, title: "Entertainment & Streaming", desc: "What do you watch or listen to on your phone?", reward: 44 },
-  { id: 12, title: "Local Services Feedback", desc: "Rate local services in your area.", reward: 45 }
+  { id: 1, title: "Mobile Data Usage Survey", desc: "Tell us how you use mobile data daily.", reward: 11 },
+  { id: 2, title: "Network Provider Experience", desc: "Share your experience with your current network.", reward: 12 },
+  { id: 3, title: "Mobile Money Usage", desc: "How often do you send or receive mobile money?", reward: 13 },
+  { id: 4, title: "Daily App Usage", desc: "Which apps do you use most on your phone?", reward: 14 },
+  { id: 5, title: "Customer Service Feedback", desc: "Rate customer support you recently received.", reward: 15 },
+  { id: 6, title: "Internet Speed & Reliability", desc: "How reliable is your internet connection?", reward: 16 },
+  { id: 7, title: "Rewards & Promotions Survey", desc: "What type of rewards do you prefer?", reward: 17 },
+  { id: 8, title: "Mobile Banking Survey", desc: "How do you use mobile banking services?", reward: 18 },
+  { id: 9, title: "Social Media Habits", desc: "How much time do you spend on social media?", reward: 19 },
+  { id: 10, title: "Online Shopping Experience", desc: "Tell us about your online shopping habits.", reward: 20 },
+  { id: 11, title: "Entertainment & Streaming", desc: "What do you watch or listen to on your phone?", reward: 23 },
+  { id: 12, title: "Local Services Feedback", desc: "Rate local services in your area.", reward: 25 }
 ];
 
 app.use((req, res, next) => {

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reward Status & Claim</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="survey-container">
+    <h2>Reward Status</h2>
+    <p><strong>Submission ID:</strong> #<%= sub.id %></p>
+    <p><strong>Phone:</strong> <%= sub.phone %> (<%= sub.network %>)</p>
+    <p><strong>Status:</strong> <%= sub.status %></p>
+
+    <% if (sub.claim_link) { %>
+      <div class="verify-box">
+        <strong>Your reward is ready to claim!</strong><br>
+        Click the link below to claim your reward:
+        <div style="margin-top:10px;">
+          <a href="<%= sub.claim_link %>" target="_blank" rel="noopener" class="btn" style="display:inline-block; width:auto; padding:12px 20px;">
+            CLAIM REWARD NOW
+          </a>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="waiting-box" style="background:#fff8e1; border:1.5px solid #ffd426; padding:16px; border-radius:10px;">
+        Your submission is still being processed. Please wait for admin feedback. Once admin sends your claim link, it will appear here.
+      </div>
+    <% } %>
+
+    <a href="/" class="btn" style="margin-top:15px;">Back to Home</a>
+  </div>
+</body>
+</html>

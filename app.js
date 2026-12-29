@@ -85,7 +85,7 @@ app.get('/reward/:id/verify', (req, res) => {
   });
 });
 
-// Save verified submission (SAFE: ensures table exists + logs errors)
+// Save verified submission
 app.post('/reward/:id/confirm', (req, res) => {
   const surveyId = req.params.id;
   const phone = req.body.phone || '';
@@ -100,6 +100,7 @@ app.post('/reward/:id/confirm', (req, res) => {
         answers TEXT,
         phone TEXT,
         network TEXT,
+        claim_link TEXT DEFAULT '',
         status TEXT DEFAULT 'pending',
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
       )
@@ -113,17 +114,32 @@ app.post('/reward/:id/confirm', (req, res) => {
           console.error("DB INSERT ERROR:", err.message);
           return res.status(500).send("Database error: " + err.message);
         }
-        res.render('success', { phone, network });
+        // Pass submission id to success page so user can track it
+        res.render('success', { phone, network, submissionId: this.lastID });
       }
     );
+  });
+});
+
+// User status / claim check by phone or submission id
+app.get('/claim/:id', (req, res) => {
+  const id = req.params.id;
+  db.get("SELECT * FROM submissions WHERE id = ?", [id], (err, sub) => {
+    if (err || !sub) return res.status(404).send("Submission not found");
+    res.render('claim-status', { sub });
   });
 });
 
 // Admin panel
 app.get('/admin', (req, res) => {
   db.all("SELECT * FROM surveys", [], (err, surveys) => {
+    if (err) console.error("ADMIN SURVEYS ERROR:", err.message);
     db.all("SELECT * FROM submissions ORDER BY id DESC", [], (err2, submissions) => {
-      res.render('admin', { surveys: surveys || [], submissions: submissions || [] });
+      if (err2) console.error("ADMIN SUBMISSIONS ERROR:", err2.message);
+      res.render('admin', {
+        surveys: surveys || [],
+        submissions: submissions || []
+      });
     });
   });
 });
@@ -134,6 +150,17 @@ app.post('/admin/survey', (req, res) => {
   db.run(
     `INSERT INTO surveys (title, description, reward) VALUES (?, ?, ?)`,
     [title, description, reward],
+    () => res.redirect('/admin')
+  );
+});
+
+// Admin: save claim link for a submission
+app.post('/admin/submission/:id/claim-link', (req, res) => {
+  const { id } = req.params;
+  const { claim_link } = req.body;
+  db.run(
+    `UPDATE submissions SET claim_link = ?, status = 'approved' WHERE id = ?`,
+    [claim_link || '', id],
     () => res.redirect('/admin')
   );
 });

@@ -22,10 +22,18 @@ db.serialize(() => {
       answers TEXT,
       phone TEXT,
       network TEXT,
+      claim_link TEXT DEFAULT '',
       status TEXT DEFAULT 'pending',
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `);
+
+  // Ensure claim_link column exists if table was created earlier without it
+  db.all("PRAGMA table_info(submissions)", [], (err, cols) => {
+    if (!err && cols && !cols.some(c => c.name === 'claim_link')) {
+      db.run("ALTER TABLE submissions ADD COLUMN claim_link TEXT DEFAULT ''");
+    }
+  });
 
   // Insert Survey 1 if none exists
   db.get("SELECT COUNT(*) as count FROM surveys", (err, row) => {

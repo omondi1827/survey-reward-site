@@ -16,9 +16,7 @@
       font-size: 15px;
       line-height: 1.5;
     }
-    .waiting-box strong {
-      color: #0d1b5e;
-    }
+    .waiting-box strong { color: #0d1b5e; }
     .status-pill {
       display: inline-block;
       background: #fff3cd;
@@ -77,10 +75,11 @@
       gap: 8px;
       border: none;
       cursor: pointer;
+      color: #fff;
     }
-    .share-wa { background: #25D366; color: #fff; }
-    .share-tg { background: #0088cc; color: #fff; }
-    .share-copy { background: #334155; color: #fff; }
+    .share-wa { background: #25D366; }
+    .share-tg { background: #0088cc; }
+    .share-copy { background: #334155; }
     .share-btn:hover { opacity: 0.9; }
     .check-btn {
       display: inline-block;
@@ -110,7 +109,18 @@
       Your submission is currently being verified by our team. Keep your <strong><%= network %></strong> line active and do not resubmit. Feedback and reward confirmation will be processed shortly.
     </div>
 
-    <!-- OPTIONAL SHARE SECTION -->
+    <% if (typeof submissionId !== 'undefined' && submissionId) { %>
+      <div class="verify-box" style="margin: 16px 0;">
+        <strong>Save your Claim Status link:</strong><br>
+        <a href="/claim/<%= submissionId %>" style="font-weight:bold; color:#0d47a1;">
+          /claim/<%= submissionId %>
+        </a>
+        <p style="font-size:13px; margin-top:8px;">
+          Bookmark this page. When admin sends your reward link, open this page to claim it.
+        </p>
+      </div>
+    <% } %>
+
     <div class="share-section">
       <div class="share-title">
         Share this opportunity with friends
@@ -121,15 +131,9 @@
       </p>
 
       <div class="share-buttons">
-        <a id="shareWhatsApp" class="share-btn share-wa" target="_blank" rel="noopener">
-          <i class="fa-brands fa-whatsapp"></i> WhatsApp
-        </a>
-        <a id="shareTelegram" class="share-btn share-tg" target="_blank" rel="noopener">
-          <i class="fa-brands fa-telegram"></i> Telegram
-        </a>
-        <button type="button" id="copyLinkBtn" class="share-btn share-copy">
-          Copy Link
-        </button>
+        <a id="shareWhatsApp" class="share-btn share-wa" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="shareTelegram" class="share-btn share-tg" target="_blank" rel="noopener">Telegram</a>
+        <button type="button" id="copyLinkBtn" class="share-btn share-copy">Copy Link</button>
       </div>
     </div>
 

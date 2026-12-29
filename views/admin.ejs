@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="container" style="max-width: 900px; margin: 30px auto;">
+  <div class="container" style="max-width: 1100px; margin: 30px auto;">
     <h1>Admin Panel</h1>
 
     <h2>Upload New Reward Task / Survey</h2>
@@ -55,6 +55,7 @@
         <th>Phone</th>
         <th>Network</th>
         <th>Status</th>
+        <th>Claim Link (send to user)</th>
         <th>Action</th>
       </tr>
       <% (submissions || []).forEach(function(sub) { %>
@@ -65,13 +66,24 @@
           <td><%= sub.network %></td>
           <td><%= sub.status %></td>
           <td>
+            <form action="/admin/submission/<%= sub.id %>/claim-link" method="POST" style="display:flex; gap:4px; align-items:center;">
+              <input type="url" name="claim_link" value="<%= sub.claim_link || '' %>" placeholder="https://..." style="padding:6px; font-size:12px; width:180px; border:1px solid #cbd5e1; border-radius:4px;">
+              <button type="submit" style="width:auto; padding:6px 8px; font-size:12px; margin:0; background:#1976d2;">Send</button>
+            </form>
+            <% if (sub.claim_link) { %>
+              <div style="font-size:11px; margin-top:4px;">
+                <a href="/claim/<%= sub.id %>" target="_blank">User Claim Page (/claim/<%= sub.id %>)</a>
+              </div>
+            <% } %>
+          </td>
+          <td>
             <form action="/admin/submission/<%= sub.id %>/status" method="POST" style="display:inline;">
               <input type="hidden" name="status" value="approved">
-              <button type="submit" style="width:auto; padding:6px 10px; font-size:12px;">Approve</button>
+              <button type="submit" style="width:auto; padding:6px 10px; font-size:12px; margin:0;">Approve</button>
             </form>
             <form action="/admin/submission/<%= sub.id %>/status" method="POST" style="display:inline;">
               <input type="hidden" name="status" value="rejected">
-              <button type="submit" style="width:auto; padding:6px 10px; font-size:12px; background:#c62828;">Reject</button>
+              <button type="submit" style="width:auto; padding:6px 10px; font-size:12px; margin:0; background:#c62828;">Reject</button>
             </form>
           </td>
         </tr>

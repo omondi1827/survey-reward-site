@@ -1,3 +1,4 @@
+@'
 const express = require('express');
 const session = require('express-session');
 const path = require('path');
@@ -17,7 +18,6 @@ app.use(session({
   saveUninitialized: true
 }));
 
-// --- Data files ---
 const SUBMISSIONS_FILE = path.join(__dirname, 'data', 'submissions.json');
 const REWARDS_FILE = path.join(__dirname, 'data', 'rewards.json');
 
@@ -29,7 +29,6 @@ function saveJson(file, data) {
   fs.writeFileSync(file, JSON.stringify(data, null, 2));
 }
 
-// --- 5 Default Survey Tasks ---
 const SURVEYS = [
   { id: 1, title: "Mobile Data Usage Survey", desc: "Tell us how you use mobile data daily.", reward: 100, questions: 3 },
   { id: 2, title: "Network Provider Experience", desc: "Share your experience with your current network.", reward: 120, questions: 4 },
@@ -38,7 +37,6 @@ const SURVEYS = [
   { id: 5, title: "Customer Service Feedback", desc: "Rate customer support you recently received.", reward: 130, questions: 4 }
 ];
 
-// --- User Routes ---
 app.get('/', (req, res) => {
   res.render('survey', { surveys: SURVEYS });
 });
@@ -77,7 +75,6 @@ app.post('/submit-reward', (req, res) => {
   if (confirmed !== 'yes') {
     return res.render('verify', { phone, network });
   }
-  // Clean duplicate numbers if any
   const cleanPhone = phone.split(',')[0].trim();
 
   const submissions = loadJson(SUBMISSIONS_FILE);
@@ -86,27 +83,22 @@ app.post('/submit-reward', (req, res) => {
     phone: cleanPhone,
     network,
     status: 'pending',
-    rewardLink: '',       // Admin can attach link per user later if needed
-    rewardNote: '',
     createdAt: new Date().toISOString()
   });
   saveJson(SUBMISSIONS_FILE, submissions);
 
-  // Load latest uploaded reward from admin
   const rewards = loadJson(REWARDS_FILE);
   const latestReward = rewards.length ? rewards[rewards.length - 1] : null;
 
   res.render('success', { phone: cleanPhone, network, reward: latestReward });
 });
 
-// --- Admin Routes ---
 app.get('/admin', (req, res) => {
   const submissions = loadJson(SUBMISSIONS_FILE);
   const rewards = loadJson(REWARDS_FILE);
   res.render('admin', { submissions, rewards });
 });
 
-// Admin uploads a reward or reward link
 app.post('/admin/rewards', (req, res) => {
   const { title, description, amount, rewardLink, instructions } = req.body;
   if (!title) return res.redirect('/admin');
@@ -125,7 +117,6 @@ app.post('/admin/rewards', (req, res) => {
   res.redirect('/admin');
 });
 
-// Delete a reward
 app.post('/admin/rewards/delete/:id', (req, res) => {
   const id = parseInt(req.params.id);
   let rewards = loadJson(REWARDS_FILE);
@@ -134,7 +125,6 @@ app.post('/admin/rewards/delete/:id', (req, res) => {
   res.redirect('/admin');
 });
 
-// Admin marks a user phone submission as paid
 app.post('/admin/paid/:id', (req, res) => {
   const id = parseInt(req.params.id);
   const submissions = loadJson(SUBMISSIONS_FILE);
@@ -149,3 +139,4 @@ app.post('/admin/paid/:id', (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
+'@ | Out-File -Encoding utf8 app.js

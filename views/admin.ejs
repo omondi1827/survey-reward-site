@@ -1,133 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Panel</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="container" style="max-width: 1000px;">
-    <h2>Admin Panel</h2>
+  <div class="container" style="max-width: 900px; margin: 30px auto;">
+    <h1>Admin Panel</h1>
 
-    <div class="task-card">
-      <h3>Default Currency Setting</h3>
-      <form method="POST" action="/admin/settings" style="display:flex; gap:10px; align-items:end;">
-        <div>
-          <label>Default Currency:</label>
-          <select name="currency" style="width:200px;">
-            <% Object.keys(currencies).forEach(code => { %>
-              <option value="<%= code %>" <%= code === defaultCurrency ? 'selected' : '' %>>
-                <%= currencies[code].label %>
-              </option>
-            <% }) %>
-          </select>
-        </div>
-        <button type="submit" style="margin-top:0;">Save Default</button>
-      </form>
-    </div>
-
-    <h3>Upload Reward / Reward Link</h3>
-    <form method="POST" action="/admin/rewards" class="grid-3">
-      <div>
-        <label>Reward Title:</label>
-        <input type="text" name="title" placeholder="e.g. Daily Survey Reward" required>
+    <h2>Upload New Reward Task / Survey</h2>
+    <form action="/admin/survey" method="POST">
+      <div class="question">
+        <label>Title</label>
+        <input type="text" name="title" required>
       </div>
-      <div>
-        <label>Amount (optional):</label>
-        <input type="text" name="amount" placeholder="e.g. 100">
+      <div class="question">
+        <label>Description</label>
+        <input type="text" name="description" required>
       </div>
-      <div>
-        <label>Optional Link or Image URL:</label>
-        <input type="text" name="rewardLink" placeholder="https://... (link)">
+      <div class="question">
+        <label>Reward Amount ($)</label>
+        <input type="text" name="reward" required>
       </div>
-      <div>
-        <label>Reward Image URL (optional):</label>
-        <input type="text" name="rewardImage" placeholder="https://... (image)">
-      </div>
-      <div>
-        <label>Description (optional):</label>
-        <input type="text" name="description" placeholder="Short description">
-      </div>
-      <div>
-        <label>Claim Instructions (optional):</label>
-        <input type="text" name="instructions" placeholder="e.g. Enter your MTN number">
-      </div>
-      <div>
-        <button type="submit">Upload Reward</button>
-      </div>
+      <button type="submit">Add Task</button>
     </form>
 
-    <hr>
+    <hr style="margin: 30px 0;">
 
-    <h3>Uploaded Rewards</h3>
-    <% if (rewards.length === 0) { %>
-      <p>No rewards uploaded yet.</p>
-    <% } else { %>
-      <table>
-        <thead>
-          <tr><th>Title</th><th>Amount</th><th>Link/Image</th><th>Date</th><th>Action</th></tr>
-        </thead>
-        <tbody>
-          <% rewards.forEach(r => { %>
-            <tr>
-              <td><%= r.title %></td>
-              <td><%= r.amount %></td>
-              <td>
-                <% if (r.rewardLink) { %><a href="<%= r.rewardLink %>" target="_blank">Link</a><% } %>
-                <% if (r.rewardImage) { %> · <a href="<%= r.rewardImage %>" target="_blank">Image</a><% } %>
-                <% if (!r.rewardLink && !r.rewardImage) { %>—<% } %>
-              </td>
-              <td><%= r.createdAt %></td>
-              <td>
-                <form method="POST" action="/admin/rewards/delete/<%= r.id %>" style="margin:0;">
-                  <button type="submit" style="margin:0; padding:6px 10px; font-size:12px; background:#dc2626;">Delete</button>
-                </form>
-              </td>
-            </tr>
-          <% }) %>
-        </tbody>
-      </table>
-    <% } %>
-
-    <hr>
-
-    <h3>User Uploaded Phone Numbers</h3>
+    <h2>Existing Surveys</h2>
     <table>
-      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Reward</th>
+        <th>Link</th>
+      </tr>
+      <% (surveys || []).forEach(function(s) { %>
         <tr>
-          <th>Phone Number</th>
-          <th>Network</th>
-          <th>Status</th>
-          <th>Reward Link / Note</th>
-          <th>Action</th>
+          <td><%= s.id %></td>
+          <td><%= s.title %></td>
+          <td>$<%= s.reward %></td>
+          <td><a href="/survey/<%= s.id %>">/survey/<%= s.id %></a></td>
         </tr>
-      </thead>
-      <tbody>
-        <% submissions.forEach(s => { %>
-          <tr>
-            <td><strong><%= s.phone %></strong></td>
-            <td><%= s.network %></td>
-            <td><%= s.status %></td>
-            <td>
-              <form method="POST" action="/admin/assign/<%= s.id %>" style="display:flex; gap:6px; flex-wrap:wrap; margin:0;">
-                <input type="url" name="rewardLink" value="<%= s.rewardLink %>" placeholder="Reward link" style="width:180px; padding:4px;">
-                <input type="text" name="rewardNote" value="<%= s.rewardNote %>" placeholder="Note" style="width:140px; padding:4px;">
-                <button type="submit" style="margin:0; padding:6px 10px; font-size:12px;">Save Link</button>
-              </form>
-            </td>
-            <td>
-              <% if (s.status !== 'paid') { %>
-                <form method="POST" action="/admin/paid/<%= s.id %>" style="margin:0;">
-                  <button type="submit" style="margin:0; padding:6px 10px; font-size:12px;">Mark Paid</button>
-                </form>
-              <% } else { %>✔ Paid<% } %>
-            </td>
-          </tr>
-        <% }) %>
-      </tbody>
+      <% }) %>
     </table>
 
-    <a href="/" class="btn" style="margin-top:16px;">Back to Surveys</a>
+    <h2 style="margin-top: 40px;">User Submissions</h2>
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Survey</th>
+        <th>Phone</th>
+        <th>Network</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+      <% (submissions || []).forEach(function(sub) { %>
+        <tr>
+          <td><%= sub.id %></td>
+          <td><%= sub.survey_id %></td>
+          <td><%= sub.phone %></td>
+          <td><%= sub.network %></td>
+          <td><%= sub.status %></td>
+          <td>
+            <form action="/admin/submission/<%= sub.id %>/status" method="POST" style="display:inline;">
+              <input type="hidden" name="status" value="approved">
+              <button type="submit" style="width:auto; padding:6px 10px; font-size:12px;">Approve</button>
+            </form>
+            <form action="/admin/submission/<%= sub.id %>/status" method="POST" style="display:inline;">
+              <input type="hidden" name="status" value="rejected">
+              <button type="submit" style="width:auto; padding:6px 10px; font-size:12px; background:#c62828;">Reject</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
   </div>
 </body>
 </html>

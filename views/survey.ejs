@@ -11,7 +11,6 @@
     <h2><%= typeof survey !== 'undefined' ? survey.title : 'Survey' %></h2>
     <p><%= typeof survey !== 'undefined' ? survey.description : '' %></p>
     
-    <!-- data-reward keeps EJS out of the script tag so VS Code shows 0 errors -->
     <div class="reward-badge" id="rewardBadge" data-reward="<%= typeof survey !== 'undefined' ? survey.reward : 23 %>">
       Reward: $<%= typeof survey !== 'undefined' ? survey.reward : 23 %>
     </div>
@@ -87,12 +86,27 @@
   <script>
     const currencies = {
       USD: { symbol: "$", rate: 1, locale: "en-US" },
-      KES: { symbol: "KSh ", rate: 129, locale: "en-KE" },
+      EUR: { symbol: "€", rate: 0.92, locale: "de-DE" },
       UGX: { symbol: "USh ", rate: 3750, locale: "en-UG" },
+      ZMW: { symbol: "ZK", rate: 26.5, locale: "en-ZM" },
+      XAF: { symbol: "FCFA ", rate: 605, locale: "fr-CM" },
+      ZWL: { symbol: "Z$", rate: 330, locale: "en-ZW" },
+      RWF: { symbol: "FRw ", rate: 1350, locale: "en-RW" },
+      GHS: { symbol: "GH₵ ", rate: 15.2, locale: "en-GH" },
+      SZL: { symbol: "E", rate: 18.4, locale: "en-SZ" },
+      KES: { symbol: "KSh ", rate: 129, locale: "en-KE" },
       TZS: { symbol: "TSh ", rate: 2550, locale: "en-TZ" },
       NGN: { symbol: "₦", rate: 1550, locale: "en-NG" },
-      GHS: { symbol: "GH₵ ", rate: 15.2, locale: "en-GH" },
-      ZAR: { symbol: "R", rate: 18.4, locale: "en-ZA" }
+      ZAR: { symbol: "R", rate: 18.4, locale: "en-ZA" },
+      BWP: { symbol: "P", rate: 13.6, locale: "en-BW" },
+      MWK: { symbol: "MK", rate: 1730, locale: "en-MW" },
+      MZN: { symbol: "MT", rate: 63.5, locale: "pt-MZ" },
+      AOA: { symbol: "Kz", rate: 910, locale: "pt-AO" },
+      ETB: { symbol: "Br", rate: 125, locale: "am-ET" },
+      EGP: { symbol: "E£", rate: 49.5, locale: "ar-EG" },
+      MAD: { symbol: "DH", rate: 10.1, locale: "fr-MA" },
+      DZD: { symbol: "DA", rate: 134, locale: "fr-DZ" },
+      TND: { symbol: "DT", rate: 3.1, locale: "fr-TN" }
     };
 
     const badgeEl = document.getElementById("rewardBadge");

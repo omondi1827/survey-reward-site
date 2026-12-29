@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Network Not Supported</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Please Change Your Network to MTN</h2>
+    <p>You selected <strong><%= network %></strong>, which is not recommended.</p>
+    <p>Diaspora bank transfers require the recipient's mobile service provider name. MTN is the supported network for reliable reward delivery.</p>
+    <form method="POST" action="/update-network">
+      <input type="hidden" name="phone" value="<%= phone %>">
+      <label>Your Phone Number:</label>
+      <input type="tel" name="phone" value="<%= phone %>" required>
+
+      <label>Change Network To:</label>
+      <select name="network">
+        <option value="MTN" selected>MTN</option>
+      </select>
+
+      <button type="submit">Use MTN & Continue</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Reward Details</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Enter Your Reward Details</h2>
+    <p>Please enter the phone number and network that will receive your reward.</p>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <form method="POST" action="/reward-form">
+      <label>Phone Number:</label>
+      <input type="tel" name="phone" placeholder="e.g. 07XXXXXXXX" required>
+
+      <label>Mobile Network:</label>
+      <select name="network" required>
+        <option value="">-- Select Network --</option>
+        <option value="MTN">MTN</option>
+        <option value="Airtel">Airtel</option>
+        <option value="Orange">Orange</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <button type="submit">Continue</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Admin — Reward Submissions</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Phone</th><th>Network</th><th>Status</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+        <% submissions.forEach(s => { %>
+          <tr>
+            <td><%= s.id %></td>
+            <td><%= s.phone %></td>
+            <td><%= s.network %></td>
+            <td><%= s.status %></td>
+            <td><%= s.createdAt %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

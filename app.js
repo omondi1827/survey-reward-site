@@ -12,10 +12,11 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 
-// Serve the festive poster as the landing page
+// Home -> serve festive poster landing page
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
+
 // Show survey page
 app.get('/survey/:id', (req, res) => {
   const surveyId = req.params.id;
@@ -84,26 +85,45 @@ app.get('/reward/:id/verify', (req, res) => {
   });
 });
 
-// Save verified submission
+// Save verified submission (SAFE: ensures table exists + logs errors)
 app.post('/reward/:id/confirm', (req, res) => {
   const surveyId = req.params.id;
-  const { phone, network, answers } = req.body;
+  const phone = req.body.phone || '';
+  const network = req.body.network || 'MTN';
+  const answers = req.body.answers || '';
 
-  db.run(
-    `INSERT INTO submissions (survey_id, answers, phone, network, status) VALUES (?, ?, ?, ?, 'pending')`,
-    [surveyId, answers, phone, network],
-    function (err) {
-      if (err) return res.status(500).send("Database error");
-      res.render('success', { phone, network });
-    }
-  );
+  db.serialize(() => {
+    db.run(`
+      CREATE TABLE IF NOT EXISTS submissions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        survey_id INTEGER,
+        answers TEXT,
+        phone TEXT,
+        network TEXT,
+        status TEXT DEFAULT 'pending',
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    db.run(
+      `INSERT INTO submissions (survey_id, answers, phone, network, status) VALUES (?, ?, ?, ?, 'pending')`,
+      [surveyId, answers, phone, network],
+      function (err) {
+        if (err) {
+          console.error("DB INSERT ERROR:", err.message);
+          return res.status(500).send("Database error: " + err.message);
+        }
+        res.render('success', { phone, network });
+      }
+    );
+  });
 });
 
 // Admin panel
 app.get('/admin', (req, res) => {
   db.all("SELECT * FROM surveys", [], (err, surveys) => {
     db.all("SELECT * FROM submissions ORDER BY id DESC", [], (err2, submissions) => {
-      res.render('admin', { surveys, submissions });
+      res.render('admin', { surveys: surveys || [], submissions: submissions || [] });
     });
   });
 });

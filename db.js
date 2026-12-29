@@ -32,12 +32,7 @@ db.serialize(() => {
     if (row && row.count === 0) {
       db.run(
         `INSERT INTO surveys (id, title, description, reward) VALUES (?, ?, ?, ?)`,
-        [
-          1,
-          "Entertainment & Streaming",
-          "What do you watch or listen to on your phone?",
-          23
-        ]
+        [1, "Entertainment & Streaming", "What do you watch or listen to on your phone?", 23]
       );
     }
   });
@@ -47,12 +42,7 @@ db.serialize(() => {
     if (!row) {
       db.run(
         `INSERT INTO surveys (id, title, description, reward) VALUES (?, ?, ?, ?)`,
-        [
-          11,
-          "Entertainment & Streaming",
-          "What do you watch or listen to on your phone?",
-          23
-        ]
+        [11, "Entertainment & Streaming", "What do you watch or listen to on your phone?", 23]
       );
     }
   });

@@ -1,31 +1,18 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Reward Submitted</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submission Received</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="container">
-    <h2>Reward Request Received</h2>
-    <p>Your reward will be sent to <strong><%= phone %></strong> via <strong><%= network %></strong>.</p>
-    <p>Status: Pending admin review.</p>
-
-    <% if (reward) { %>
-      <div class="task-card">
-        <h3>Your Reward: <%= reward.title %></h3>
-        <% if (reward.amount) { %><p><strong>Amount:</strong> <%= reward.amount %></p><% } %>
-        <% if (reward.description) { %><p><%= reward.description %></p><% } %>
-        <% if (reward.instructions) { %><p><%= reward.instructions %></p><% } %>
-        <% if (reward.rewardLink) { %>
-          <p><a href="<%= reward.rewardLink %>" target="_blank" class="btn">Claim Reward Link</a></p>
-        <% } %>
-      </div>
-    <% } else { %>
-      <p>Admin has not uploaded a reward link yet. Please check back later or wait for your mobile reward.</p>
-    <% } %>
-
-    <a href="/" class="btn">Back to Surveys</a>
+  <div class="survey-container">
+    <h2>Thank You!</h2>
+    <p>Your survey and reward details have been submitted successfully.</p>
+    <p>Reward will be sent to: <strong><%= phone %></strong> (<%= network %>).</p>
+    <p>Status: <strong>Pending Admin Approval</strong></p>
+    <a href="/" class="btn">Back to Home</a>
   </div>
 </body>
 </html>

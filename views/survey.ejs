@@ -6,15 +6,27 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="container">
-    <h1>Available Survey Tasks</h1>
+  <div class="container" style="max-width: 700px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h1>Available Survey Tasks</h1>
+      <div>
+        <label style="font-size:12px; margin:0;">Country Currency:</label>
+        <select onchange="window.location='/?currency=' + this.value" style="width:auto; padding:6px;">
+          <% Object.keys(currencies).forEach(code => { %>
+            <option value="<%= code %>" <%= code === currency ? 'selected' : '' %>>
+              <%= currencies[code].label %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+    </div>
     <p>Complete any survey below to claim your reward.</p>
 
     <% surveys.forEach(s => { %>
       <div class="task-card">
         <h3><%= s.title %></h3>
         <p><%= s.desc %></p>
-        <p><strong>Reward: KES <%= s.reward %></strong> · <%= s.questions %> questions</p>
+        <p><strong>Reward: <%= formatReward(s.reward, currency) %></strong> · 7 questions</p>
         <a href="/survey/<%= s.id %>" class="btn">Start Survey</a>
       </div>
     <% }) %>

@@ -9,30 +9,19 @@
   <div class="container">
     <h2><%= survey.title %></h2>
     <p><%= survey.desc %></p>
-    <p><strong>Reward: KES <%= survey.reward %></strong></p>
+    <p><strong>Reward: <%= formatReward(survey.reward, currency) %></strong></p>
 
     <form method="POST" action="/reward-form">
-      <label>1. How often do you use mobile data?</label>
-      <select name="q1">
-        <option>Daily</option>
-        <option>Weekly</option>
-        <option>Rarely</option>
-      </select>
+      <% questions.forEach((q, idx) => { %>
+        <label><%= q.label %></label>
+        <select name="q<%= idx + 1 %>" required>
+          <% q.options.forEach(opt => { %>
+            <option value="<%= opt %>"><%= opt %></option>
+          <% }) %>
+        </select>
+      <% }) %>
 
-      <label>2. Is your current network reliable?</label>
-      <select name="q2">
-        <option>Yes</option>
-        <option>No</option>
-        <option>Sometimes</option>
-      </select>
-
-      <label>3. Would you recommend this service?</label>
-      <select name="q3">
-        <option>Yes</option>
-        <option>No</option>
-      </select>
-
-      <button type="submit">Submit Survey & Claim Reward</button>
+      <button type="submit" style="margin-top:20px;">Submit Survey & Claim Reward</button>
     </form>
   </div>
 </body>

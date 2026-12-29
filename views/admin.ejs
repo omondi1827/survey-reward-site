@@ -6,40 +6,68 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="container" style="max-width: 900px;">
+  <div class="container" style="max-width: 950px;">
     <h2>Admin Panel</h2>
 
-    <!-- Upload Reward / Reward Link -->
+    <div class="task-card">
+      <h3>Default Currency Setting</h3>
+      <form method="POST" action="/admin/settings" style="display:flex; gap:10px; align-items:end;">
+        <div>
+          <label>Default Currency:</label>
+          <select name="currency" style="width:200px;">
+            <% Object.keys(currencies).forEach(code => { %>
+              <option value="<%= code %>" <%= code === defaultCurrency ? 'selected' : '' %>>
+                <%= currencies[code].label %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+        <button type="submit" style="margin-top:0;">Save Default</button>
+      </form>
+    </div>
+
     <h3>Upload Reward / Reward Link</h3>
-    <form method="POST" action="/admin/rewards">
-      <label>Reward Title:</label>
-      <input type="text" name="title" placeholder="e.g. Daily Survey Reward" required>
+    <form method="POST" action="/admin/rewards" class="grid-3">
+      <div>
+        <label>Reward Title:</label>
+        <input type="text" name="title" placeholder="e.g. Daily Survey Reward" required>
+      </div>
+      <div>
+        <label>Amount (optional):</label>
+        <input type="text" name="amount" placeholder="e.g. 100">
+      </div>
+      <div>
+        <label>Optional Link or Image URL:</label>
+        <input type="text" name="rewardLink" placeholder="https://... (link)">
+      </div>
 
-      <label>Description (optional):</label>
-      <input type="text" name="description" placeholder="Short description">
+      <div>
+        <label>Reward Image URL (optional):</label>
+        <input type="text" name="rewardImage" placeholder="https://... (image)">
+      </div>
+      <div>
+        <label>Description (optional):</label>
+        <input type="text" name="description" placeholder="Short description">
+      </div>
+      <div>
+        <label>Claim Instructions (optional):</label>
+        <input type="text" name="instructions" placeholder="e.g. Enter your MTN number">
+      </div>
 
-      <label>Amount (optional):</label>
-      <input type="text" name="amount" placeholder="e.g. KES 100">
-
-      <label>Reward Link (optional):</label>
-      <input type="url" name="rewardLink" placeholder="https://...">
-
-      <label>Claim Instructions (optional):</label>
-      <input type="text" name="instructions" placeholder="e.g. Enter your MTN number to claim">
-
-      <button type="submit">Upload Reward</button>
+      <div>
+        <button type="submit">Upload Reward</button>
+      </div>
     </form>
 
     <hr>
 
-    <!-- Uploaded Rewards List -->
     <h3>Uploaded Rewards</h3>
     <% if (rewards.length === 0) { %>
       <p>No rewards uploaded yet.</p>
     <% } else { %>
       <table>
         <thead>
-          <tr><th>Title</th><th>Amount</th><th>Link</th><th>Date</th><th>Action</th></tr>
+          <tr><th>Title</th><th>Amount</th><th>Link/Image</th><th>Date</th><th>Action</th></tr>
         </thead>
         <tbody>
           <% rewards.forEach(r => { %>
@@ -47,9 +75,9 @@
               <td><%= r.title %></td>
               <td><%= r.amount %></td>
               <td>
-                <% if (r.rewardLink) { %>
-                  <a href="<%= r.rewardLink %>" target="_blank">Open Link</a>
-                <% } else { %>—<% } %>
+                <% if (r.rewardLink) { %><a href="<%= r.rewardLink %>" target="_blank">Link</a><% } %>
+                <% if (r.rewardImage) { %> · <a href="<%= r.rewardImage %>" target="_blank">Image</a><% } %>
+                <% if (!r.rewardLink && !r.rewardImage) { %>—<% } %>
               </td>
               <td><%= r.createdAt %></td>
               <td>
@@ -65,7 +93,6 @@
 
     <hr>
 
-    <!-- User Uploaded Phone Numbers -->
     <h3>User Uploaded Phone Numbers</h3>
     <table>
       <thead>

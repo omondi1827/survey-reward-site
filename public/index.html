@@ -165,16 +165,17 @@
   </div>
 
   <script>
+    // Ordered: Ugandans, Zambians, Cameroonians, Ghanaians, Zimbabweans first, then 1-2 Kenyans at the end
     const payoutsUSD = [
-      { name: "Brian O. (Nairobi)", amountUSD: 112 },
-      { name: "Faith W. (Kisumu)", amountUSD: 85 },
-      { name: "Kevin M. (Mombasa)", amountUSD: 50 },
-      { name: "Mercy A. (Nakuru)", amountUSD: 98 },
-      { name: "Daniel K. (Eldoret)", amountUSD: 72 },
-      { name: "Grace N. (Thika)", amountUSD: 105 },
-      { name: "Samuel P. (Nyeri)", amountUSD: 64 },
-      { name: "Esther J. (Kampala)", amountUSD: 110 },
-      { name: "Peter L. (Lagos)", amountUSD: 90 }
+      { name: "Esther N. (Kampala, Uganda)", amountUSD: 110 },
+      { name: "Moses K. (Lusaka, Zambia)", amountUSD: 98 },
+      { name: "Amina T. (Douala, Cameroon)", amountUSD: 105 },
+      { name: "Kofi A. (Accra, Ghana)", amountUSD: 85 },
+      { name: "Tendai M. (Harare, Zimbabwe)", amountUSD: 112 },
+      { name: "Sarah O. (Abuja, Nigeria)", amountUSD: 90 },
+      { name: "David P. (Johannesburg, South Africa)", amountUSD: 72 },
+      { name: "Brian O. (Nairobi, Kenya)", amountUSD: 64 },
+      { name: "Faith W. (Kisumu, Kenya)", amountUSD: 50 }
     ];
 
     const currencies = {
@@ -191,7 +192,6 @@
     const payoutsList = document.getElementById("payoutsList");
     const ctaLink = document.getElementById("ctaLink");
 
-    // Load saved currency if available
     const savedCurrency = localStorage.getItem("selectedCurrency") || "USD";
     currencySelect.value = savedCurrency;
 

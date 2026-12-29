@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Waiting for Reward</title>
+  <meta http-equiv="refresh" content="10">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Reward Status</h2>
+    <p>Your phone number <strong><%= phone %></strong> (<%= network %>) has been submitted.</p>
+
+    <% if (submission.rewardLink) { %>
+      <div class="task-card" style="background:#ecfdf5; border-color:#10b981;">
+        <h3>Your Reward Is Ready!</h3>
+        <% if (submission.rewardNote) { %><p><%= submission.rewardNote %></p><% } %>
+        <p><a href="<%= submission.rewardLink %>" target="_blank" class="btn">Claim Your Reward</a></p>
+      </div>
+    <% } else if (submission.status === 'paid') { %>
+      <p class="error">Status: <strong>paid</strong> — but no link has been attached yet.</p>
+      <p>Please contact support or wait for admin to attach a reward link.</p>
+    <% } else { %>
+      <p>The admin is reviewing your submission and will upload your reward link shortly.</p>
+      <p class="error">Status: <strong><%= submission.status %></strong></p>
+    <% } %>
+
+    <p style="font-size:12px; color:#666;">This page refreshes automatically every 10 seconds.</p>
+  </div>
+</body>
+</html>

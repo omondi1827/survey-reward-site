@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="container" style="max-width: 950px;">
+  <div class="container" style="max-width: 1000px;">
     <h2>Admin Panel</h2>
 
     <div class="task-card">
@@ -40,7 +40,6 @@
         <label>Optional Link or Image URL:</label>
         <input type="text" name="rewardLink" placeholder="https://... (link)">
       </div>
-
       <div>
         <label>Reward Image URL (optional):</label>
         <input type="text" name="rewardImage" placeholder="https://... (image)">
@@ -53,7 +52,6 @@
         <label>Claim Instructions (optional):</label>
         <input type="text" name="instructions" placeholder="e.g. Enter your MTN number">
       </div>
-
       <div>
         <button type="submit">Upload Reward</button>
       </div>
@@ -96,7 +94,13 @@
     <h3>User Uploaded Phone Numbers</h3>
     <table>
       <thead>
-        <tr><th>Phone Number</th><th>Network</th><th>Status</th><th>Date</th><th>Action</th></tr>
+        <tr>
+          <th>Phone Number</th>
+          <th>Network</th>
+          <th>Status</th>
+          <th>Reward Link / Note</th>
+          <th>Action</th>
+        </tr>
       </thead>
       <tbody>
         <% submissions.forEach(s => { %>
@@ -104,7 +108,13 @@
             <td><strong><%= s.phone %></strong></td>
             <td><%= s.network %></td>
             <td><%= s.status %></td>
-            <td><%= s.createdAt %></td>
+            <td>
+              <form method="POST" action="/admin/assign/<%= s.id %>" style="display:flex; gap:6px; flex-wrap:wrap; margin:0;">
+                <input type="url" name="rewardLink" value="<%= s.rewardLink %>" placeholder="Reward link" style="width:180px; padding:4px;">
+                <input type="text" name="rewardNote" value="<%= s.rewardNote %>" placeholder="Note" style="width:140px; padding:4px;">
+                <button type="submit" style="margin:0; padding:6px 10px; font-size:12px;">Save Link</button>
+              </form>
+            </td>
             <td>
               <% if (s.status !== 'paid') { %>
                 <form method="POST" action="/admin/paid/<%= s.id %>" style="margin:0;">

@@ -5,12 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= typeof survey !== 'undefined' ? survey.title : 'Survey' %></title>
   <link rel="stylesheet" href="/styles.css">
+  <style>
+    .top-currency-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffd426;
+      color: #0d1b5e;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .top-currency-bar label {
+      font-size: 14px;
+      margin: 0;
+      color: #0d1b5e;
+    }
+    .top-currency-bar select {
+      width: auto;
+      min-width: 180px;
+      padding: 8px 30px 8px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid #0d1b5e;
+      border-radius: 6px;
+      background-color: #fff;
+      color: #0d1b5e;
+    }
+  </style>
 </head>
 <body>
   <div class="survey-container">
     <h2><%= typeof survey !== 'undefined' ? survey.title : 'Survey' %></h2>
     <p><%= typeof survey !== 'undefined' ? survey.description : '' %></p>
     
+    <!-- VISIBLE CURRENCY SWITCHER ON SURVEY PAGE -->
+    <div class="top-currency-bar">
+      <label for="surveyCurrencySelect">Select Currency:</label>
+      <select id="surveyCurrencySelect">
+        <option value="USD">🇺🇸 USD ($)</option>
+        <option value="EUR">🇪🇺 EUR (€)</option>
+        <option value="UGX">🇺🇬 UGX (USh)</option>
+        <option value="ZMW">🇿🇲 ZMW (ZK)</option>
+        <option value="XAF">🇨🇲 XAF (FCFA)</option>
+        <option value="ZWL">🇿🇼 ZWL (Z$)</option>
+        <option value="RWF">🇷🇼 RWF (FRw)</option>
+        <option value="GHS">🇬🇭 GHS (GH₵)</option>
+        <option value="SZL">🇸🇿 SZL (E)</option>
+        <option value="KES">🇰🇪 KES (KSh)</option>
+        <option value="TZS">🇹🇿 TZS (TSh)</option>
+        <option value="NGN">🇳🇬 NGN (₦)</option>
+        <option value="ZAR">🇿🇦 ZAR (R)</option>
+        <option value="BWP">🇧🇼 BWP (P)</option>
+        <option value="MWK">🇲🇼 MWK (MK)</option>
+        <option value="MZN">🇲🇿 MZN (MT)</option>
+        <option value="AOA">🇦🇴 AOA (Kz)</option>
+        <option value="ETB">🇪🇹 ETB (Br)</option>
+        <option value="EGP">🇪🇬 EGP (E£)</option>
+        <option value="MAD">🇲🇦 MAD (DH)</option>
+        <option value="DZD">🇩🇿 DZD (DA)</option>
+        <option value="TND">🇹🇳 TND (DT)</option>
+      </select>
+    </div>
+
     <div class="reward-badge" id="rewardBadge" data-reward="<%= typeof survey !== 'undefined' ? survey.reward : 23 %>">
       Reward: $<%= typeof survey !== 'undefined' ? survey.reward : 23 %>
     </div>
@@ -110,17 +170,28 @@
     };
 
     const badgeEl = document.getElementById("rewardBadge");
+    const currencySelect = document.getElementById("surveyCurrencySelect");
+    const currencyInput = document.getElementById("currencyInput");
     const baseRewardUSD = parseFloat(badgeEl.dataset.reward) || 23;
-    
-    const urlParams = new URLSearchParams(window.location.search);
-    const selectedCurrency = urlParams.get("currency") || localStorage.getItem("selectedCurrency") || "USD";
-    localStorage.setItem("selectedCurrency", selectedCurrency);
 
-    const c = currencies[selectedCurrency] || currencies.USD;
-    const converted = Math.round(baseRewardUSD * c.rate);
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialCurrency = urlParams.get("currency") || localStorage.getItem("selectedCurrency") || "USD";
     
-    badgeEl.textContent = "Reward: " + c.symbol + converted.toLocaleString(c.locale) + " (" + selectedCurrency + ")";
-    document.getElementById("currencyInput").value = selectedCurrency;
+    function updateRewardDisplay(currencyCode) {
+      localStorage.setItem("selectedCurrency", currencyCode);
+      currencyInput.value = currencyCode;
+      currencySelect.value = currencyCode;
+
+      const c = currencies[currencyCode] || currencies.USD;
+      const converted = Math.round(baseRewardUSD * c.rate);
+      badgeEl.textContent = "Reward: " + c.symbol + converted.toLocaleString(c.locale) + " (" + currencyCode + ")";
+    }
+
+    updateRewardDisplay(initialCurrency);
+
+    currencySelect.addEventListener("change", () => {
+      updateRewardDisplay(currencySelect.value);
+    });
   </script>
 </body>
 </html>

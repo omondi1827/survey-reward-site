@@ -17,9 +17,41 @@
     .brand-logo .check-circle { background: #4a2df5; color: #fff; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
     .brand-logo span.purple { color: #4a2df5; }
     .brand-tagline { font-size: 11px; font-weight: 700; color: #222; margin-left: 44px; margin-top: -2px; letter-spacing: 0.5px; }
+    
+    /* PROMINENT CURRENCY BOX */
     .top-right-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-right: 15px; }
     .top-right-slogan { font-family: 'Pacifico', cursive; font-size: 16px; color: #fff; text-align: right; }
-    .currency-select { background: rgba(255,255,255,0.12); color: #ffd426; border: 1.5px solid #ffd426; border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 700; cursor: pointer; outline: none; }
+    .currency-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffd426;
+      padding: 6px 12px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      border: 2px solid #fff;
+    }
+    .currency-label {
+      font-size: 13px;
+      font-weight: 900;
+      color: #0d1b5e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .currency-select {
+      background: #0d1b5e;
+      color: #ffd426;
+      border: 1.5px solid #0d1b5e;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      outline: none;
+      min-width: 150px;
+    }
+
     .hero { display: grid; grid-template-columns: 42% 58%; align-items: center; margin-top: -20px; position: relative; z-index: 2; }
     .hero-image-container { position: relative; display: flex; justify-content: center; align-items: flex-end; padding-left: 15px; }
     .hero-image { width: 100%; max-width: 350px; border-radius: 15px; background: rgba(255,255,255,0.05); object-fit: cover; }
@@ -95,17 +127,38 @@
         </div>
         <div class="brand-tagline">Answer • Earn • Enjoy</div>
       </div>
+      
       <div class="top-right-controls">
         <div class="top-right-slogan">Together this Festive Season...</div>
-        <select id="currencySelect" class="currency-select" aria-label="Select currency">
-          <option value="USD">🇺🇸 USD ($)</option>
-          <option value="KES">🇰🇪 KES (KSh)</option>
-          <option value="UGX">🇺🇬 UGX (USh)</option>
-          <option value="TZS">🇹🇿 TZS (TSh)</option>
-          <option value="NGN">🇳🇬 NGN (₦)</option>
-          <option value="GHS">🇬🇭 GHS (GH₵)</option>
-          <option value="ZAR">🇿🇦 ZAR (R)</option>
-        </select>
+        
+        <!-- HIGHLIGHTED CURRENCY SWITCHER -->
+        <div class="currency-wrapper">
+          <span class="currency-label">Currency:</span>
+          <select id="currencySelect" class="currency-select" aria-label="Select currency">
+            <option value="USD">🇺🇸 USD ($)</option>
+            <option value="EUR">🇪🇺 EUR (€)</option>
+            <option value="UGX">🇺🇬 UGX (USh)</option>
+            <option value="ZMW">🇿🇲 ZMW (ZK)</option>
+            <option value="XAF">🇨🇲 XAF (FCFA)</option>
+            <option value="ZWL">🇿🇼 ZWL (Z$)</option>
+            <option value="RWF">🇷🇼 RWF (FRw)</option>
+            <option value="GHS">🇬🇭 GHS (GH₵)</option>
+            <option value="SZL">🇸🇿 SZL (E)</option>
+            <option value="KES">🇰🇪 KES (KSh)</option>
+            <option value="TZS">🇹🇿 TZS (TSh)</option>
+            <option value="NGN">🇳🇬 NGN (₦)</option>
+            <option value="ZAR">🇿🇦 ZAR (R)</option>
+            <option value="BWP">🇧🇼 BWP (P)</option>
+            <option value="MWK">🇲🇼 MWK (MK)</option>
+            <option value="MZN">🇲🇿 MZN (MT)</option>
+            <option value="AOA">🇦🇴 AOA (Kz)</option>
+            <option value="ETB">🇪🇹 ETB (Br)</option>
+            <option value="EGP">🇪🇬 EGP (E£)</option>
+            <option value="MAD">🇲🇦 MAD (DH)</option>
+            <option value="DZD">🇩🇿 DZD (DA)</option>
+            <option value="TND">🇹🇳 TND (DT)</option>
+          </select>
+        </div>
       </div>
     </div>
 
@@ -165,7 +218,6 @@
   </div>
 
   <script>
-    // Mostly Uganda, Zambia, Cameroon, Zimbabwe, Rwanda, Ghana, Eswatini — NO Kenyan names
     const payoutsUSD = [
       { name: "Esther N. (Kampala, Uganda)", amountUSD: 110 },
       { name: "Moses K. (Lusaka, Zambia)", amountUSD: 98 },
@@ -181,12 +233,27 @@
 
     const currencies = {
       USD: { symbol: "$", rate: 1, locale: "en-US" },
-      KES: { symbol: "KSh ", rate: 129, locale: "en-KE" },
+      EUR: { symbol: "€", rate: 0.92, locale: "de-DE" },
       UGX: { symbol: "USh ", rate: 3750, locale: "en-UG" },
+      ZMW: { symbol: "ZK", rate: 26.5, locale: "en-ZM" },
+      XAF: { symbol: "FCFA ", rate: 605, locale: "fr-CM" },
+      ZWL: { symbol: "Z$", rate: 330, locale: "en-ZW" },
+      RWF: { symbol: "FRw ", rate: 1350, locale: "en-RW" },
+      GHS: { symbol: "GH₵ ", rate: 15.2, locale: "en-GH" },
+      SZL: { symbol: "E", rate: 18.4, locale: "en-SZ" },
+      KES: { symbol: "KSh ", rate: 129, locale: "en-KE" },
       TZS: { symbol: "TSh ", rate: 2550, locale: "en-TZ" },
       NGN: { symbol: "₦", rate: 1550, locale: "en-NG" },
-      GHS: { symbol: "GH₵ ", rate: 15.2, locale: "en-GH" },
-      ZAR: { symbol: "R", rate: 18.4, locale: "en-ZA" }
+      ZAR: { symbol: "R", rate: 18.4, locale: "en-ZA" },
+      BWP: { symbol: "P", rate: 13.6, locale: "en-BW" },
+      MWK: { symbol: "MK", rate: 1730, locale: "en-MW" },
+      MZN: { symbol: "MT", rate: 63.5, locale: "pt-MZ" },
+      AOA: { symbol: "Kz", rate: 910, locale: "pt-AO" },
+      ETB: { symbol: "Br", rate: 125, locale: "am-ET" },
+      EGP: { symbol: "E£", rate: 49.5, locale: "ar-EG" },
+      MAD: { symbol: "DH", rate: 10.1, locale: "fr-MA" },
+      DZD: { symbol: "DA", rate: 134, locale: "fr-DZ" },
+      TND: { symbol: "DT", rate: 3.1, locale: "fr-TN" }
     };
 
     const currencySelect = document.getElementById("currencySelect");
@@ -197,7 +264,7 @@
     currencySelect.value = savedCurrency;
 
     function formatAmount(amountUSD, currencyCode) {
-      const c = currencies[currencyCode];
+      const c = currencies[currencyCode] || currencies.USD;
       const converted = Math.round(amountUSD * c.rate);
       return c.symbol + converted.toLocaleString(c.locale);
     }

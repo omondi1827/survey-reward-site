@@ -3,16 +3,155 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Submission Received</title>
+  <title>Submission Received - Waiting for Feedback</title>
   <link rel="stylesheet" href="/styles.css">
+  <style>
+    .waiting-box {
+      background: #fff8e1;
+      border: 1.5px solid #ffd426;
+      color: #5d4037;
+      padding: 16px;
+      border-radius: 10px;
+      margin: 18px 0;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .waiting-box strong {
+      color: #0d1b5e;
+    }
+    .status-pill {
+      display: inline-block;
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .share-section {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .share-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0d1b5e;
+      margin-bottom: 4px;
+    }
+    .optional-tag {
+      font-size: 11px;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+      margin-left: 6px;
+      text-transform: uppercase;
+    }
+    .share-subtext {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+    .share-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .share-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .share-wa { background: #25D366; color: #fff; }
+    .share-tg { background: #0088cc; color: #fff; }
+    .share-copy { background: #334155; color: #fff; }
+    .share-btn:hover { opacity: 0.9; }
+    .check-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 12px;
+      background: #0d1b5e;
+      color: #ffd426;
+      font-weight: 800;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
 </head>
 <body>
   <div class="survey-container">
     <h2>Thank You!</h2>
     <p>Your survey and reward details have been submitted successfully.</p>
+
+    <div class="status-pill">Status: Pending Admin Approval</div>
+
     <p>Reward will be sent to: <strong><%= phone %></strong> (<%= network %>).</p>
-    <p>Status: <strong>Pending Admin Approval</strong></p>
-    <a href="/" class="btn">Back to Home</a>
+
+    <div class="waiting-box">
+      <strong>Please hold on / wait for feedback:</strong><br>
+      Your submission is currently being verified by our team. Keep your <strong><%= network %></strong> line active and do not resubmit. Feedback and reward confirmation will be processed shortly.
+    </div>
+
+    <!-- OPTIONAL SHARE SECTION -->
+    <div class="share-section">
+      <div class="share-title">
+        Share this opportunity with friends
+        <span class="optional-tag">Optional</span>
+      </div>
+      <p class="share-subtext">
+        While you wait for feedback, you can optionally share SurveyRewards with your friends so they can also answer surveys and earn rewards.
+      </p>
+
+      <div class="share-buttons">
+        <a id="shareWhatsApp" class="share-btn share-wa" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+        <a id="shareTelegram" class="share-btn share-tg" target="_blank" rel="noopener">
+          <i class="fa-brands fa-telegram"></i> Telegram
+        </a>
+        <button type="button" id="copyLinkBtn" class="share-btn share-copy">
+          Copy Link
+        </button>
+      </div>
+    </div>
+
+    <a href="/" class="check-btn">Back to Home</a>
   </div>
+
+  <script>
+    const shareUrl = window.location.origin + "/";
+    const shareText = "Join SurveyRewards and earn rewards for completing simple surveys! " + shareUrl;
+
+    document.getElementById("shareWhatsApp").href =
+      "https://wa.me/?text=" + encodeURIComponent(shareText);
+
+    document.getElementById("shareTelegram").href =
+      "https://t.me/share/url?url=" + encodeURIComponent(shareUrl) + "&text=" + encodeURIComponent("Join SurveyRewards and earn rewards!");
+
+    document.getElementById("copyLinkBtn").addEventListener("click", function () {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        this.textContent = "Link Copied!";
+        setTimeout(() => { this.textContent = "Copy Link"; }, 2000);
+      });
+    });
+  </script>
 </body>
 </html>

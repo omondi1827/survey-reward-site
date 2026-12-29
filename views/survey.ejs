@@ -2,16 +2,22 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Survey</title>
+  <title>Survey Tasks</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <div class="container">
-    <h1>Survey Questions</h1>
-    <p>Question 1: How often do you use mobile data?</p>
-    <p>Question 2: What is your primary network provider?</p>
-    <p>Question 3: Would you recommend this service to a friend?</p>
-    <a href="/reward-form" class="btn">Finish Survey & Claim Reward</a>
+    <h1>Available Survey Tasks</h1>
+    <p>Complete any survey below to claim your reward.</p>
+
+    <% surveys.forEach(s => { %>
+      <div class="task-card">
+        <h3><%= s.title %></h3>
+        <p><%= s.desc %></p>
+        <p><strong>Reward: KES <%= s.reward %></strong> · <%= s.questions %> questions</p>
+        <a href="/survey/<%= s.id %>" class="btn">Start Survey</a>
+      </div>
+    <% }) %>
   </div>
 </body>
 </html>

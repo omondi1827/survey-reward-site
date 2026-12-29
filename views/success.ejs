@@ -10,7 +10,22 @@
     <h2>Reward Request Received</h2>
     <p>Your reward will be sent to <strong><%= phone %></strong> via <strong><%= network %></strong>.</p>
     <p>Status: Pending admin review.</p>
-    <a href="/">Back to Start</a>
+
+    <% if (reward) { %>
+      <div class="task-card">
+        <h3>Your Reward: <%= reward.title %></h3>
+        <% if (reward.amount) { %><p><strong>Amount:</strong> <%= reward.amount %></p><% } %>
+        <% if (reward.description) { %><p><%= reward.description %></p><% } %>
+        <% if (reward.instructions) { %><p><%= reward.instructions %></p><% } %>
+        <% if (reward.rewardLink) { %>
+          <p><a href="<%= reward.rewardLink %>" target="_blank" class="btn">Claim Reward Link</a></p>
+        <% } %>
+      </div>
+    <% } else { %>
+      <p>Admin has not uploaded a reward link yet. Please check back later or wait for your mobile reward.</p>
+    <% } %>
+
+    <a href="/" class="btn">Back to Surveys</a>
   </div>
 </body>
 </html>

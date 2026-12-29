@@ -7,4 +7,12 @@ button, .btn { margin-top: 16px; display: inline-block; background: #2563eb; col
 button:hover, .btn:hover { background: #1d4ed8; }
 .error { color: #dc2626; }
 table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }.task-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: #f8fafc;
+}
+.task-card h3 { margin: 0 0 6px; }
+.task-card p { margin: 4px 0; }

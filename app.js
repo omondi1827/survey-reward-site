@@ -17,43 +17,53 @@ app.use(session({
   saveUninitialized: true
 }));
 
-// Simple JSON storage
-const DATA_FILE = path.join(__dirname, 'data', 'submissions.json');
-function loadSubmissions() {
-  if (!fs.existsSync(DATA_FILE)) return [];
-  return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+// --- Data files ---
+const SUBMISSIONS_FILE = path.join(__dirname, 'data', 'submissions.json');
+const REWARDS_FILE = path.join(__dirname, 'data', 'rewards.json');
+
+function loadJson(file, fallback = []) {
+  if (!fs.existsSync(file)) return fallback;
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; }
 }
-function saveSubmissions(list) {
-  fs.writeFileSync(DATA_FILE, JSON.stringify(list, null, 2));
+function saveJson(file, data) {
+  fs.writeFileSync(file, JSON.stringify(data, null, 2));
 }
 
-// --- Routes ---
+// --- 5 Default Survey Tasks ---
+const SURVEYS = [
+  { id: 1, title: "Mobile Data Usage Survey", desc: "Tell us how you use mobile data daily.", reward: 100, questions: 3 },
+  { id: 2, title: "Network Provider Experience", desc: "Share your experience with your current network.", reward: 120, questions: 4 },
+  { id: 3, title: "Mobile Money Usage", desc: "How often do you send or receive mobile money?", reward: 150, questions: 5 },
+  { id: 4, title: "Daily App Usage", desc: "Which apps do you use most on your phone?", reward: 100, questions: 3 },
+  { id: 5, title: "Customer Service Feedback", desc: "Rate customer support you recently received.", reward: 130, questions: 4 }
+];
 
-// Start survey (demo page with a "Finish Survey" button)
+// --- User Routes ---
 app.get('/', (req, res) => {
-  res.render('survey');
+  res.render('survey', { surveys: SURVEYS });
 });
 
-// End-of-survey reward form
+app.get('/survey/:id', (req, res) => {
+  const survey = SURVEYS.find(s => s.id === parseInt(req.params.id));
+  if (!survey) return res.redirect('/');
+  res.render('survey-detail', { survey });
+});
+
 app.get('/reward-form', (req, res) => {
   res.render('reward-form', { error: null });
 });
 
-// Handle reward form submit
 app.post('/reward-form', (req, res) => {
   const { phone, network } = req.body;
   if (!phone || !network) {
     return res.render('reward-form', { error: 'Please fill in all fields.' });
   }
-  // Non-MTN redirect to guidance page
   if (network.toUpperCase() !== 'MTN') {
     return res.render('network-guide', { phone, network });
   }
-  // Go to final verification step
   res.render('verify', { phone, network });
 });
 
-// After user changes to MTN on guidance page
 app.post('/update-network', (req, res) => {
   const { phone, network } = req.body;
   if (network.toUpperCase() !== 'MTN') {
@@ -62,28 +72,78 @@ app.post('/update-network', (req, res) => {
   res.render('verify', { phone, network });
 });
 
-// Final verification submit
 app.post('/submit-reward', (req, res) => {
   const { phone, network, confirmed } = req.body;
   if (confirmed !== 'yes') {
     return res.render('verify', { phone, network });
   }
-  const list = loadSubmissions();
-  list.push({
+  // Clean duplicate numbers if any
+  const cleanPhone = phone.split(',')[0].trim();
+
+  const submissions = loadJson(SUBMISSIONS_FILE);
+  submissions.push({
     id: Date.now(),
-    phone,
+    phone: cleanPhone,
     network,
     status: 'pending',
+    rewardLink: '',       // Admin can attach link per user later if needed
+    rewardNote: '',
     createdAt: new Date().toISOString()
   });
-  saveSubmissions(list);
-  res.render('success', { phone, network });
+  saveJson(SUBMISSIONS_FILE, submissions);
+
+  // Load latest uploaded reward from admin
+  const rewards = loadJson(REWARDS_FILE);
+  const latestReward = rewards.length ? rewards[rewards.length - 1] : null;
+
+  res.render('success', { phone: cleanPhone, network, reward: latestReward });
 });
 
-// Admin page (view submissions)
+// --- Admin Routes ---
 app.get('/admin', (req, res) => {
-  const submissions = loadSubmissions();
-  res.render('admin', { submissions });
+  const submissions = loadJson(SUBMISSIONS_FILE);
+  const rewards = loadJson(REWARDS_FILE);
+  res.render('admin', { submissions, rewards });
+});
+
+// Admin uploads a reward or reward link
+app.post('/admin/rewards', (req, res) => {
+  const { title, description, amount, rewardLink, instructions } = req.body;
+  if (!title) return res.redirect('/admin');
+
+  const rewards = loadJson(REWARDS_FILE);
+  rewards.push({
+    id: Date.now(),
+    title,
+    description: description || '',
+    amount: amount || '',
+    rewardLink: rewardLink || '',
+    instructions: instructions || '',
+    createdAt: new Date().toISOString()
+  });
+  saveJson(REWARDS_FILE, rewards);
+  res.redirect('/admin');
+});
+
+// Delete a reward
+app.post('/admin/rewards/delete/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  let rewards = loadJson(REWARDS_FILE);
+  rewards = rewards.filter(r => r.id !== id);
+  saveJson(REWARDS_FILE, rewards);
+  res.redirect('/admin');
+});
+
+// Admin marks a user phone submission as paid
+app.post('/admin/paid/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const submissions = loadJson(SUBMISSIONS_FILE);
+  const item = submissions.find(s => s.id === id);
+  if (item) {
+    item.status = 'paid';
+    saveJson(SUBMISSIONS_FILE, submissions);
+  }
+  res.redirect('/admin');
 });
 
 app.listen(PORT, () => {

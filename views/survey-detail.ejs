@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title><%= survey.title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2><%= survey.title %></h2>
+    <p><%= survey.desc %></p>
+    <p><strong>Reward: KES <%= survey.reward %></strong></p>
+
+    <form method="POST" action="/reward-form">
+      <label>1. How often do you use mobile data?</label>
+      <select name="q1">
+        <option>Daily</option>
+        <option>Weekly</option>
+        <option>Rarely</option>
+      </select>
+
+      <label>2. Is your current network reliable?</label>
+      <select name="q2">
+        <option>Yes</option>
+        <option>No</option>
+        <option>Sometimes</option>
+      </select>
+
+      <label>3. Would you recommend this service?</label>
+      <select name="q3">
+        <option>Yes</option>
+        <option>No</option>
+      </select>
+
+      <button type="submit">Submit Survey & Claim Reward</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Your Reward Number</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="survey-container">
+    <h2>Verify Your Number</h2>
+
+    <div class="verify-box">
+      You are about to receive rewards through <strong><%= network %></strong> network, phone number: <strong><%= phone %></strong>.<br><br>
+      <strong>Please verify this number once more</strong> because we do not want to send your reward to the wrong number and make you struggle through the task for nothing.
+    </div>
+
+    <form action="/reward/<%= surveyId %>/confirm" method="POST">
+      <input type="hidden" name="phone" value="<%= phone %>">
+      <input type="hidden" name="network" value="<%= network %>">
+      <input type="hidden" name="answers" value="<%= answers %>">
+
+      <button type="submit">Confirm Number is Correct</button>
+    </form>
+  </div>
+</body>
+</html>

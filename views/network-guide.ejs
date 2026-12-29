@@ -1,11 +1,67 @@
-    <form method="POST" action="/update-network">
-      <label>Your Phone Number:</label>
-      <input type="tel" name="phone" value="<%= phone %>" required>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reward Receiving Details</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="survey-container">
+    <% if (step === 'form') { %>
+      <h2>Enter Reward Details</h2>
+      <p>Enter the phone number that will receive your reward.</p>
 
-      <label>Change Network To:</label>
-      <select name="network">
-        <option value="MTN" selected>MTN</option>
-      </select>
+      <form action="/reward/<%= surveyId %>/network" method="POST">
+        <input type="hidden" name="answers" value="<%= answers %>">
 
-      <button type="submit">Use MTN & Continue</button>
-    </form>
+        <div class="question">
+          <label for="phone">Phone Number (will receive reward)</label>
+          <input type="tel" id="phone" name="phone" placeholder="e.g. 07XXXXXXXX" required>
+        </div>
+
+        <div class="question">
+          <label for="network">Network Provider</label>
+          <select id="network" name="network" required>
+            <option value="" disabled selected></option>
+            <option value="MTN">MTN</option>
+            <option value="Airtel">Airtel</option>
+            <option value="Orange">Orange</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <button type="submit">Continue</button>
+      </form>
+
+    <% } else { %>
+      <h2>Update Network to MTN</h2>
+      <div class="warning-box">
+        You selected <strong><%= selectedNetwork %></strong>. Diaspora bank transfers to mobile numbers require <strong>MTN</strong> to guarantee successful delivery.
+        Please update your network to MTN to receive your reward without delay.
+      </div>
+
+      <form action="/reward/<%= surveyId %>/network" method="POST">
+        <input type="hidden" name="answers" value="<%= answers %>">
+
+        <div class="question">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" value="<%= phone %>" required>
+        </div>
+
+        <div class="question">
+          <label for="network">Recommended Network</label>
+          <select id="network" name="network" required>
+            <option value="MTN" selected>MTN (Recommended)</option>
+            <option value="Airtel">Airtel</option>
+            <option value="Orange">Orange</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <button type="submit">Save & Continue</button>
+      </form>
+    <% } %>
+  </div>
+</body>
+</html>

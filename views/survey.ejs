@@ -1,35 +1,112 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Survey Tasks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof survey !== 'undefined' ? survey.title : 'Survey' %></title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="container" style="max-width: 700px;">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h1>Available Survey Tasks</h1>
-      <div>
-        <label style="font-size:12px; margin:0;">Country Currency:</label>
-        <select onchange="window.location='/?currency=' + this.value" style="width:auto; padding:6px;">
-          <% Object.keys(currencies).forEach(code => { %>
-            <option value="<%= code %>" <%= code === currency ? 'selected' : '' %>>
-              <%= currencies[code].label %>
-            </option>
-          <% }) %>
+  <div class="survey-container">
+    <h2><%= typeof survey !== 'undefined' ? survey.title : 'Survey' %></h2>
+    <p><%= typeof survey !== 'undefined' ? survey.description : '' %></p>
+    
+    <!-- data-reward keeps EJS out of the script tag so VS Code shows 0 errors -->
+    <div class="reward-badge" id="rewardBadge" data-reward="<%= typeof survey !== 'undefined' ? survey.reward : 23 %>">
+      Reward: $<%= typeof survey !== 'undefined' ? survey.reward : 23 %>
+    </div>
+
+    <form action="/survey/<%= typeof survey !== 'undefined' ? survey.id : 11 %>/submit" method="POST">
+      <div class="question">
+        <label for="q1">1. How often do you use mobile data?</label>
+        <select id="q1" name="q1" required>
+          <option value="" disabled selected></option>
+          <option value="Daily">Daily</option>
+          <option value="Weekly">Weekly</option>
+          <option value="Rarely">Rarely</option>
         </select>
       </div>
-    </div>
-    <p>Complete any survey below to claim your reward.</p>
-
-    <% surveys.forEach(s => { %>
-      <div class="task-card">
-        <h3><%= s.title %></h3>
-        <p><%= s.desc %></p>
-        <p><strong>Reward: <%= formatReward(s.reward, currency) %></strong> · 7 questions</p>
-        <a href="/survey/<%= s.id %>" class="btn">Start Survey</a>
+      <div class="question">
+        <label for="q2">2. Is your current network reliable?</label>
+        <select id="q2" name="q2" required>
+          <option value="" disabled selected></option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
       </div>
-    <% }) %>
+      <div class="question">
+        <label for="q3">3. Would you recommend this service to a friend?</label>
+        <select id="q3" name="q3" required>
+          <option value="" disabled selected></option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+      <div class="question">
+        <label for="q4">4. How much do you spend on data per week?</label>
+        <select id="q4" name="q4" required>
+          <option value="" disabled selected></option>
+          <option value="Under 100">Under 100</option>
+          <option value="100 - 300">100 - 300</option>
+          <option value="300+">300+</option>
+        </select>
+      </div>
+      <div class="question">
+        <label for="q5">5. Which device do you use most?</label>
+        <select id="q5" name="q5" required>
+          <option value="" disabled selected></option>
+          <option value="Smartphone">Smartphone</option>
+          <option value="Laptop">Laptop</option>
+          <option value="Tablet">Tablet</option>
+        </select>
+      </div>
+      <div class="question">
+        <label for="q6">6. Have you experienced network downtime recently?</label>
+        <select id="q6" name="q6" required>
+          <option value="" disabled selected></option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+      <div class="question">
+        <label for="q7">7. How easy is it to top up your mobile credit?</label>
+        <select id="q7" name="q7" required>
+          <option value="" disabled selected></option>
+          <option value="Very Easy">Very Easy</option>
+          <option value="Easy">Easy</option>
+          <option value="Hard">Hard</option>
+          <option value="Very Hard">Very Hard</option>
+        </select>
+      </div>
+
+      <input type="hidden" name="currency" id="currencyInput" value="USD">
+      <button type="submit">Submit & Claim Reward</button>
+    </form>
   </div>
+
+  <script>
+    const currencies = {
+      USD: { symbol: "$", rate: 1, locale: "en-US" },
+      KES: { symbol: "KSh ", rate: 129, locale: "en-KE" },
+      UGX: { symbol: "USh ", rate: 3750, locale: "en-UG" },
+      TZS: { symbol: "TSh ", rate: 2550, locale: "en-TZ" },
+      NGN: { symbol: "₦", rate: 1550, locale: "en-NG" },
+      GHS: { symbol: "GH₵ ", rate: 15.2, locale: "en-GH" },
+      ZAR: { symbol: "R", rate: 18.4, locale: "en-ZA" }
+    };
+
+    const badgeEl = document.getElementById("rewardBadge");
+    const baseRewardUSD = parseFloat(badgeEl.dataset.reward) || 23;
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const selectedCurrency = urlParams.get("currency") || localStorage.getItem("selectedCurrency") || "USD";
+    localStorage.setItem("selectedCurrency", selectedCurrency);
+
+    const c = currencies[selectedCurrency] || currencies.USD;
+    const converted = Math.round(baseRewardUSD * c.rate);
+    
+    badgeEl.textContent = "Reward: " + c.symbol + converted.toLocaleString(c.locale) + " (" + selectedCurrency + ")";
+    document.getElementById("currencyInput").value = selectedCurrency;
+  </script>
 </body>
 </html>

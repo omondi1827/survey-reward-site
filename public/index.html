@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SurveyRewards - Festive Season Promo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Montserrat', sans-serif; background-color: #050b2e; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+    .poster { width: 900px; max-width: 100%; background: radial-gradient(circle at 70% 20%, #1a3b8b 0%, #0d1b5e 45%, #090e3a 100%); color: #fff; position: relative; overflow: hidden; border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.7); padding-bottom: 30px; }
+    .top-header { display: flex; justify-content: space-between; align-items: flex-start; padding: 15px 25px 0 25px; gap: 10px; flex-wrap: wrap; }
+    .brand-curve { background: #fff; color: #0d1b5e; padding: 15px 45px 15px 25px; border-bottom-right-radius: 60px; display: flex; flex-direction: column; box-shadow: 0 5px 15px rgba(0,0,0,0.3); margin-top: -15px; margin-left: -25px; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 800; }
+    .brand-logo .check-circle { background: #4a2df5; color: #fff; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .brand-logo span.purple { color: #4a2df5; }
+    .brand-tagline { font-size: 11px; font-weight: 700; color: #222; margin-left: 44px; margin-top: -2px; letter-spacing: 0.5px; }
+    .top-right-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin-right: 15px; }
+    .top-right-slogan { font-family: 'Pacifico', cursive; font-size: 16px; color: #fff; text-align: right; }
+    .currency-select { background: rgba(255,255,255,0.12); color: #ffd426; border: 1.5px solid #ffd426; border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 700; cursor: pointer; outline: none; }
+    .hero { display: grid; grid-template-columns: 42% 58%; align-items: center; margin-top: -20px; position: relative; z-index: 2; }
+    .hero-image-container { position: relative; display: flex; justify-content: center; align-items: flex-end; padding-left: 15px; }
+    .hero-image { width: 100%; max-width: 350px; border-radius: 15px; background: rgba(255,255,255,0.05); object-fit: cover; }
+    .hero-text { text-align: center; padding: 10px 25px 0 10px; }
+    .merry { font-family: 'Pacifico', cursive; font-size: 46px; color: #fff; line-height: 0.9; text-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+    .christmas { font-family: 'Pacifico', cursive; font-size: 62px; color: #ffd426; line-height: 1; text-shadow: 3px 5px 0px #b37400, 0 8px 15px rgba(0,0,0,0.6); margin-top: -10px; }
+    .and { display: flex; align-items: center; justify-content: center; gap: 15px; font-family: 'Pacifico', cursive; font-size: 20px; color: #fff; margin: 2px 0; }
+    .and::before, .and::after { content: ""; height: 2px; width: 70px; background: #ffd426; }
+    .new-year { font-family: 'Pacifico', cursive; font-size: 38px; color: #fff; line-height: 1.1; text-shadow: 0 3px 8px rgba(0,0,0,0.6); }
+    .hero-subtext { font-size: 13px; line-height: 1.4; margin-top: 12px; color: #e6ecff; font-weight: 500; padding: 0 15px; }
+    .content-section { display: grid; grid-template-columns: 46% 54%; padding: 0 25px; margin-top: -10px; position: relative; z-index: 3; }
+    .purple-box { background: linear-gradient(135deg, #2b1d94 0%, #1c1168 100%); border-top-right-radius: 25px; border-bottom-right-radius: 25px; padding: 20px 20px 25px 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.4); border-left: 5px solid #ffd426; margin-left: -25px; text-align: center; }
+    .purple-box h2 { font-size: 21px; font-weight: 800; font-style: italic; color: #fff; margin-bottom: 4px; }
+    .purple-box .highlight-yellow { font-size: 30px; font-weight: 900; font-style: italic; color: #ffd426; text-transform: uppercase; line-height: 1.1; text-shadow: 0 3px 0 #9c6c00; }
+    .purple-box h3 { font-size: 21px; font-weight: 800; font-style: italic; color: #fff; margin-top: 2px; }
+    .yellow-underline { width: 75%; height: 4px; background: #ffd426; margin: 10px auto 0; border-radius: 4px; }
+    .offer-box { padding-left: 15px; padding-top: 10px; display: flex; flex-direction: column; align-items: center; }
+    .gold-ribbon { background: linear-gradient(90deg, #d49b00, #ffd426, #d49b00); color: #161242; padding: 8px 28px; border-radius: 10px; font-weight: 900; font-style: italic; font-size: 20px; text-align: center; line-height: 1.1; box-shadow: 0 5px 15px rgba(0,0,0,0.4); border: 2px solid #fff3b0; margin-bottom: 8px; }
+    .gold-ribbon span.stars { color: #d62828; font-size: 14px; margin: 0 6px; }
+    .early-access-pill { background: linear-gradient(90deg, #0b8a42, #22c55e); color: #fff; font-weight: 700; font-size: 14px; padding: 6px 22px; border-radius: 30px; border: 2px solid #86efac; box-shadow: 0 4px 10px rgba(0,0,0,0.4); margin-bottom: -12px; z-index: 2; display: flex; align-items: center; gap: 6px; }
+    .members-card { background: #fffdf2; color: #111b54; width: 95%; padding: 20px 15px 14px 15px; border-radius: 15px; border: 3px solid #ffd426; text-align: center; font-weight: 900; font-style: italic; font-size: 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+    .members-card .number { color: #d90429; font-size: 30px; font-weight: 900; padding: 4px 10px; border: 2px solid #d90429; border-radius: 50%; display: inline-block; line-height: 1.1; }
+    .body-copy { text-align: center; padding: 18px 40px 8px 40px; font-size: 16px; line-height: 1.45; font-weight: 500; }
+    .body-copy .yellow-text { color: #ffd426; font-weight: 800; }
+    .payouts-box { margin: 10px 40px 5px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,212,38,0.35); border-radius: 12px; padding: 12px 16px; overflow: hidden; }
+    .payouts-title { font-size: 12px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #ffd426; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+    .payouts-title .live-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block; animation: pulseDot 1.2s infinite; }
+    @keyframes pulseDot { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.4); } 100% { opacity: 1; transform: scale(1); } }
+    .payouts-list { display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow: hidden; }
+    .payout-row { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; padding: 4px 8px; background: rgba(13,27,94,0.55); border-radius: 6px; animation: fadeSlide 0.4s ease; }
+    .payout-name { font-weight: 600; color: #f1f5f9; }
+    .payout-name i { color: #38bdf8; margin-right: 6px; }
+    .payout-amount { font-weight: 800; color: #22c55e; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 20px 20px 20px; gap: 10px; text-align: center; }
+    .feature-item { padding: 5px 10px; border-right: 2px solid #ffd426; display: flex; flex-direction: column; align-items: center; }
+    .feature-item:last-child { border-right: none; }
+    .feature-icon { font-size: 32px; margin-bottom: 8px; color: #ffd426; display: flex; align-items: center; justify-content: center; gap: 6px; height: 45px; }
+    .feature-icon .blue-badge { color: #38bdf8; }
+    .feature-icon .green-badge { color: #22c55e; }
+    .feature-item p { font-size: 12.5px; font-weight: 700; line-height: 1.3; color: #f1f5f9; }
+    .cta-wrapper { display: flex; justify-content: center; align-items: center; position: relative; margin-top: 5px; padding: 0 20px; }
+    .cta-button { background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); color: #fff; text-decoration: none; font-size: 20px; font-weight: 900; padding: 12px 40px; border-radius: 40px; border: 3px solid #86efac; box-shadow: 0 8px 20px rgba(0,0,0,0.5), inset 0 2px 5px rgba(255,255,255,0.4); display: inline-flex; align-items: center; gap: 12px; letter-spacing: 0.5px; transition: transform 0.2s; }
+    .cta-button:hover { transform: scale(1.03); }
+    .cta-button .arrow { background: #fff; color: #15803d; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .fine-print { text-align: center; font-size: 12px; font-weight: 600; margin-top: 12px; color: #e2e8f0; display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .blessed-badge { position: absolute; bottom: 15px; right: 20px; background: linear-gradient(135deg, #b91c1c, #7f1d1d); padding: 8px 18px; border-radius: 25px 25px 5px 25px; font-family: 'Pacifico', cursive; font-size: 16px; color: #fff; text-align: center; border: 2px solid #ffd426; transform: rotate(-4deg); box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+    .blessed-badge span { color: #ffd426; display: block; font-size: 14px; }
+    @media (max-width: 768px) {
+      body { padding: 10px; }
+      .top-header { flex-direction: column; gap: 10px; }
+      .top-right-controls { align-items: flex-start; margin-right: 0; }
+      .hero, .content-section { grid-template-columns: 1fr; margin-top: 15px; }
+      .hero-image-container { padding-left: 0; margin-bottom: 15px; }
+      .purple-box { margin-left: 0; border-radius: 15px; margin-bottom: 20px; }
+      .offer-box { padding-left: 0; }
+      .payouts-box { margin: 10px 15px; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+      .feature-item { border-right: none; border-bottom: 1px solid rgba(255,212,38,0.3); padding-bottom: 15px; }
+      .cta-button { font-size: 16px; padding: 12px 25px; text-align: center; }
+      .blessed-badge { position: static; margin: 20px auto 0; width: fit-content; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="poster">
+    <div class="top-header">
+      <div class="brand-curve">
+        <div class="brand-logo">
+          <div class="check-circle"><i class="fa-solid fa-check"></i></div>
+          <div>Survey<span class="purple">Rewards</span></div>
+        </div>
+        <div class="brand-tagline">Answer • Earn • Enjoy</div>
+      </div>
+      <div class="top-right-controls">
+        <div class="top-right-slogan">Together this Festive Season...</div>
+        <select id="currencySelect" class="currency-select" aria-label="Select currency">
+          <option value="USD">🇺🇸 USD ($)</option>
+          <option value="KES">🇰🇪 KES (KSh)</option>
+          <option value="UGX">🇺🇬 UGX (USh)</option>
+          <option value="TZS">🇹🇿 TZS (TSh)</option>
+          <option value="NGN">🇳🇬 NGN (₦)</option>
+          <option value="GHS">🇬🇭 GHS (GH₵)</option>
+          <option value="ZAR">🇿🇦 ZAR (R)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-image-container">
+        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=600&q=80" alt="Happy Member" class="hero-image" style="border-radius: 50%; width: 260px; height: 260px; border: 5px solid #ffd426; object-fit: cover;">
+      </div>
+      <div class="hero-text">
+        <div class="merry">Merry</div>
+        <div class="christmas">Christmas</div>
+        <div class="and">and</div>
+        <div class="new-year">Happy New Year!</div>
+        <p class="hero-subtext">May this Christmas bring you joy, peace and happiness, and may the New Year bring you greater success and more rewards!</p>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <div class="purple-box">
+        <h2>Your Opinions Matter.</h2>
+        <div class="highlight-yellow">Get Rewarded</div>
+        <h3>for Sharing Them!</h3>
+        <div class="yellow-underline"></div>
+      </div>
+      <div class="offer-box">
+        <div class="gold-ribbon"><span class="stars">★</span> Festive Season Special Rewards <span class="stars">★</span></div>
+        <div class="early-access-pill"><i class="fa-regular fa-clock"></i> Limited Early Access</div>
+        <div class="members-card">Be Among the First <span class="number">3,500</span><br>Selected Members!</div>
+      </div>
+    </div>
+
+    <div class="body-copy">
+      Join our survey community this festive season and get an opportunity to receive 
+      <span class="yellow-text">higher rewards</span> for completing surveys and sharing your opinions.
+    </div>
+
+    <div class="payouts-box">
+      <div class="payouts-title"><span class="live-dot"></span> Recent Reward Payouts</div>
+      <div class="payouts-list" id="payoutsList"></div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-clipboard-list blue-badge"></i><i class="fa-solid fa-circle-check green-badge" style="font-size: 20px;"></i></div><p>Answer simple questions and surveys.</p></div>
+      <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-coins" style="color: #fbbf24;"></i></div><p>Earn rewards for qualifying completed surveys.</p></div>
+      <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-star" style="color: #fbbf24;"></i></div><p>Access special festive-season reward opportunities.</p></div>
+      <div class="feature-item"><div class="feature-icon"><i class="fa-solid fa-mobile-screen-button blue-badge"></i><i class="fa-solid fa-laptop blue-badge"></i></div><p>Participate from your phone or computer.</p></div>
+    </div>
+
+    <div class="cta-wrapper">
+      <a href="/survey/11" id="ctaLink" class="cta-button">
+        JOIN THE SURVEY COMMUNITY
+        <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+
+    <div class="fine-print"><i class="fa-solid fa-shield-halved"></i> Free registration • Terms and eligibility apply</div>
+    <div class="blessed-badge">Have a Blessed<span>Festive Season! ♡</span></div>
+  </div>
+
+  <script>
+    const payoutsUSD = [
+      { name: "Brian O. (Nairobi)", amountUSD: 112 },
+      { name: "Faith W. (Kisumu)", amountUSD: 85 },
+      { name: "Kevin M. (Mombasa)", amountUSD: 50 },
+      { name: "Mercy A. (Nakuru)", amountUSD: 98 },
+      { name: "Daniel K. (Eldoret)", amountUSD: 72 },
+      { name: "Grace N. (Thika)", amountUSD: 105 },
+      { name: "Samuel P. (Nyeri)", amountUSD: 64 },
+      { name: "Esther J. (Kampala)", amountUSD: 110 },
+      { name: "Peter L. (Lagos)", amountUSD: 90 }
+    ];
+
+    const currencies = {
+      USD: { symbol: "$", rate: 1, locale: "en-US" },
+      KES: { symbol: "KSh ", rate: 129, locale: "en-KE" },
+      UGX: { symbol: "USh ", rate: 3750, locale: "en-UG" },
+      TZS: { symbol: "TSh ", rate: 2550, locale: "en-TZ" },
+      NGN: { symbol: "₦", rate: 1550, locale: "en-NG" },
+      GHS: { symbol: "GH₵ ", rate: 15.2, locale: "en-GH" },
+      ZAR: { symbol: "R", rate: 18.4, locale: "en-ZA" }
+    };
+
+    const currencySelect = document.getElementById("currencySelect");
+    const payoutsList = document.getElementById("payoutsList");
+    const ctaLink = document.getElementById("ctaLink");
+
+    // Load saved currency if available
+    const savedCurrency = localStorage.getItem("selectedCurrency") || "USD";
+    currencySelect.value = savedCurrency;
+
+    function formatAmount(amountUSD, currencyCode) {
+      const c = currencies[currencyCode];
+      const converted = Math.round(amountUSD * c.rate);
+      return c.symbol + converted.toLocaleString(c.locale);
+    }
+
+    function renderPayouts(currencyCode) {
+      payoutsList.innerHTML = "";
+      payoutsUSD.slice(0, 5).forEach((p, index) => {
+        const row = document.createElement("div");
+        row.className = "payout-row";
+        row.style.animationDelay = (index * 0.06) + "s";
+        row.innerHTML = `
+          <span class="payout-name"><i class="fa-solid fa-circle-user"></i>${p.name}</span>
+          <span class="payout-amount">+${formatAmount(p.amountUSD, currencyCode)}</span>
+        `;
+        payoutsList.appendChild(row);
+      });
+      ctaLink.href = `/survey/11?currency=${currencyCode}`;
+    }
+
+    renderPayouts(savedCurrency);
+
+    currencySelect.addEventListener("change", () => {
+      const selected = currencySelect.value;
+      localStorage.setItem("selectedCurrency", selected);
+      renderPayouts(selected);
+    });
+
+    let offset = 0;
+    setInterval(() => {
+      offset = (offset + 1) % payoutsUSD.length;
+      const rotated = payoutsUSD.slice(offset).concat(payoutsUSD.slice(0, offset));
+      const currentCurrency = currencySelect.value;
+      payoutsList.innerHTML = "";
+      rotated.slice(0, 5).forEach((p, index) => {
+        const row = document.createElement("div");
+        row.className = "payout-row";
+        row.style.animationDelay = (index * 0.06) + "s";
+        row.innerHTML = `
+          <span class="payout-name"><i class="fa-solid fa-circle-user"></i>${p.name}</span>
+          <span class="payout-amount">+${formatAmount(p.amountUSD, currentCurrency)}</span>
+        `;
+        payoutsList.appendChild(row);
+      });
+    }, 4000);
+  </script>
+</body>
+</html>

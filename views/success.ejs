@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Submission Received - Waiting for Feedback</title>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     .waiting-box {
       background: #fff8e1;
@@ -81,17 +82,31 @@
     .share-tg { background: #0088cc; }
     .share-copy { background: #334155; }
     .share-btn:hover { opacity: 0.9; }
-    .check-btn {
-      display: inline-block;
+
+    /* Replaced Back to Home button with Wait & Track icon button */
+    .track-wait-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       width: 100%;
-      padding: 12px;
+      padding: 14px 16px;
       background: #0d1b5e;
       color: #ffd426;
       font-weight: 800;
-      border-radius: 8px;
+      font-size: 15px;
+      border-radius: 10px;
       text-decoration: none;
+      margin-top: 16px;
       text-align: center;
-      margin-top: 10px;
+      box-shadow: 0 4px 12px rgba(13,27,94,0.25);
+    }
+    .track-wait-btn i {
+      font-size: 18px;
+      color: #ffd426;
+    }
+    .track-wait-btn:hover {
+      background: #162a85;
     }
   </style>
 </head>
@@ -131,13 +146,31 @@
       </p>
 
       <div class="share-buttons">
-        <a id="shareWhatsApp" class="share-btn share-wa" target="_blank" rel="noopener">WhatsApp</a>
-        <a id="shareTelegram" class="share-btn share-tg" target="_blank" rel="noopener">Telegram</a>
-        <button type="button" id="copyLinkBtn" class="share-btn share-copy">Copy Link</button>
+        <a id="shareWhatsApp" class="share-btn share-wa" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+        <a id="shareTelegram" class="share-btn share-tg" target="_blank" rel="noopener">
+          <i class="fa-brands fa-telegram"></i> Telegram
+        </a>
+        <button type="button" id="copyLinkBtn" class="share-btn share-copy">
+          <i class="fa-solid fa-link"></i> Copy Link
+        </button>
       </div>
     </div>
 
-    <a href="/" class="check-btn">Back to Home</a>
+    <!-- Icon button to wait & track claim status -->
+    <% if (typeof submissionId !== 'undefined' && submissionId) { %>
+      <a href="/claim/<%= submissionId %>" class="track-wait-btn">
+        <i class="fa-solid fa-hourglass-half"></i>
+        Wait & Track Your Reward Status
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    <% } else { %>
+      <a href="/" class="track-wait-btn">
+        <i class="fa-solid fa-hourglass-half"></i>
+        Wait & Check Feedback Later
+      </a>
+    <% } %>
   </div>
 
   <script>
@@ -152,8 +185,10 @@
 
     document.getElementById("copyLinkBtn").addEventListener("click", function () {
       navigator.clipboard.writeText(shareUrl).then(() => {
-        this.textContent = "Link Copied!";
-        setTimeout(() => { this.textContent = "Copy Link"; }, 2000);
+        this.innerHTML = '<i class="fa-solid fa-check"></i> Link Copied!';
+        setTimeout(() => {
+          this.innerHTML = '<i class="fa-solid fa-link"></i> Copy Link';
+        }, 2000);
       });
     });
   </script>

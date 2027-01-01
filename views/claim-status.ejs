@@ -5,31 +5,163 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reward Status & Claim</title>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .status-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+    .status-row:last-child { border-bottom: none; }
+    .status-badge {
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+    .badge-pending { background: #fff3cd; color: #856404; }
+    .badge-approved { background: #dcfce7; color: #166534; }
+    .badge-rejected { background: #fee2e2; color: #991b1b; }
+
+    /* Animated Waiting Status Bar */
+    .waiting-bar-container {
+      margin-top: 20px;
+      background: #0d1b5e;
+      color: #ffd426;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(13,27,94,0.25);
+    }
+    .waiting-label {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 40%;
+      background: linear-gradient(90deg, #ffd426, #22c55e);
+      border-radius: 20px;
+      position: relative;
+      animation: slideProgress 2.2s ease-in-out infinite;
+    }
+    @keyframes slideProgress {
+      0% { transform: translateX(-100%); width: 35%; }
+      50% { transform: translateX(120%); width: 55%; }
+      100% { transform: translateX(-100%); width: 35%; }
+    }
+    .waiting-sub {
+      font-size: 12px;
+      color: #e2e8f0;
+      margin-top: 8px;
+    }
+
+    /* Approved Claim Box */
+    .claim-ready-box {
+      background: #dcfce7;
+      border: 2px solid #22c55e;
+      color: #14532d;
+      padding: 18px;
+      border-radius: 12px;
+      margin-top: 20px;
+      text-align: center;
+    }
+    .claim-ready-box h3 {
+      color: #166534;
+      margin-bottom: 8px;
+    }
+    .claim-now-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px;
+      background: #16a34a;
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-top: 12px;
+      box-shadow: 0 5px 14px rgba(22,163,74,0.35);
+    }
+    .claim-now-btn:hover { background: #15803d; }
+  </style>
 </head>
 <body>
   <div class="survey-container">
     <h2>Reward Status</h2>
-    <p><strong>Submission ID:</strong> #<%= sub.id %></p>
-    <p><strong>Phone:</strong> <%= sub.phone %> (<%= sub.network %>)</p>
-    <p><strong>Status:</strong> <%= sub.status %></p>
+
+    <div class="status-card">
+      <div class="status-row">
+        <span><strong>Submission ID:</strong></span>
+        <span>#<%= sub.id %></span>
+      </div>
+      <div class="status-row">
+        <span><strong>Phone:</strong></span>
+        <span><%= sub.phone %> (<%= sub.network %>)</span>
+      </div>
+      <div class="status-row">
+        <span><strong>Status:</strong></span>
+        <span class="status-badge <%= sub.status === 'approved' ? 'badge-approved' : (sub.status === 'rejected' ? 'badge-rejected' : 'badge-pending') %>">
+          <%= sub.status %>
+        </span>
+      </div>
+    </div>
 
     <% if (sub.claim_link) { %>
-      <div class="verify-box">
-        <strong>Your reward is ready to claim!</strong><br>
-        Click the link below to claim your reward:
-        <div style="margin-top:10px;">
-          <a href="<%= sub.claim_link %>" target="_blank" rel="noopener" class="btn" style="display:inline-block; width:auto; padding:12px 20px;">
-            CLAIM REWARD NOW
-          </a>
-        </div>
+      <!-- Status changed / link sent: show Claim button -->
+      <div class="claim-ready-box">
+        <h3><i class="fa-solid fa-circle-check"></i> Your Reward is Ready!</h3>
+        <p>Admin has approved your submission and sent your reward claim link.</p>
+        <a href="<%= sub.claim_link %>" target="_blank" rel="noopener" class="claim-now-btn">
+          <i class="fa-solid fa-gift"></i> CLAIM REWARD NOW
+        </a>
+      </div>
+    <% } else if (sub.status === 'rejected') { %>
+      <div class="waiting-box" style="background:#fee2e2; border:1.5px solid #ef4444; color:#991b1b; padding:16px; border-radius:10px; margin-top:18px;">
+        <strong>Submission Not Approved:</strong><br>
+        Your submission was rejected by admin. Please contact support or try again with a valid MTN number.
       </div>
     <% } else { %>
-      <div class="waiting-box" style="background:#fff8e1; border:1.5px solid #ffd426; padding:16px; border-radius:10px;">
-        Your submission is still being processed. Please wait for admin feedback. Once admin sends your claim link, it will appear here.
+      <!-- Pending: show animated waiting status bar instead of Back to Home button -->
+      <div class="waiting-bar-container">
+        <div class="waiting-label">
+          <i class="fa-solid fa-hourglass-half fa-spin"></i>
+          Waiting for Admin Feedback...
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="waiting-sub">
+          Your submission is being processed. This status bar will change automatically once your claim link is ready.
+        </div>
       </div>
     <% } %>
-
-    <a href="/" class="btn" style="margin-top:15px;">Back to Home</a>
   </div>
 </body>
 </html>
